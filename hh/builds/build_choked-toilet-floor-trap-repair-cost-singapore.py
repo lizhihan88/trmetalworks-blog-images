@@ -23,7 +23,7 @@ c = f'''<svg viewBox="0 0 800 545" width="800" height="545" xmlns="http://www.w3
 
 # Infographic 1: which drain is choked and what to try first (same rows as the table in the post)
 rows = [
-    ("Toilet bowl", "Water rises or drains slowly after a flush", "Facial tissues, cotton buds, floss or tampons flushed down", "Turn off the cistern water, then plunge"),
+    ("Toilet bowl", "Water rises or drains slowly after a flush", "Solid items such as sanitary pads or diapers, or a partial blockage in the pipe", "Stop flushing, then plunge over the waste hole"),
     ("Bathroom floor trap", "Shower water pools around the grating", "Hair and solid waste caught in the trap", "Lift the grating and remove the solids"),
     ("Kitchen or yard floor trap", "Water drains slowly or the trap smells", "Grease, cooking oil and food waste", "Remove the solids, then flush the trap with water"),
     ("Branch pipe", "Water still backs up after the bowl and trap are clear", "A build-up further along the pipe", "Get a handyman or plumber to clear the pipe"),
@@ -36,8 +36,8 @@ for i, (a, b, cc, d) in enumerate(rows):
 g += "</div>"
 i1 = card("Toilet and floor trap chokes", "Which drain is choked, and what to try first",
           "Check which drain is slow before you reach for a tool.", g,
-          callout="Stop flushing a choked toilet. Turn off the water to the cistern first so the bowl can't overflow, then use a plunger whose cup covers the outlet hole completely.",
-          src="Sources: HDB home care guide (Floor traps, Pipes); American Standard, How to unclog a toilet. Happy Homes guide.")
+          callout="HDB says to place the plunger over the waste hole and pump vigorously. If you can't clear the blockage, HDB says to engage a licensed plumber.",
+          src="Sources: HDB home care guide (Toilets, Floor traps, Pipes). Happy Homes guide.")
 
 # Infographic 2: who maintains which pipe in an HDB flat (labelled diagram)
 def mk(x, y, n):
@@ -77,6 +77,6 @@ i2 = card("HDB flats", "Who looks after which pipe in an HDB flat",
 
 save_and_render({
     "cover-toilet-bowl-choke-singapore": cover(c),
-    "toilet-bowl-floor-trap-choke-what-to-try-first": i1,
+    "toilet-bowl-floor-trap-choke-what-to-try-first-hdb": i1,
     "hdb-choke-who-maintains-which-pipe": i2,
 }, OUT)
