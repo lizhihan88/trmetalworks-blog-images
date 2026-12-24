@@ -58,19 +58,19 @@ cover_svg = f'''<svg viewBox="0 0 800 545" width="800" height="545" xmlns="http:
 
 # ---------- Infographic A (early): three ways a laser marks metal ----------
 info_methods = card("Laser marking methods", "Engraving, annealing or coating removal?",
-    "Three ways a laser can mark metal. Each one looks different and suits different parts.",
+    "Three ways a laser can mark metal, as TWI and TRUMPF describe them.",
     cards3([
         ("Engraving", "Vaporises a shallow groove", "#2B2E33",
          "Marks that must stand up to wear. TRUMPF puts typical depth at 10 to 50 μm.",
          "Material is removed, leaving a groove with a small rim of melted metal."),
         ("Annealing", "Heats metal to just below melting", "#6B7078",
-         "Steel and titanium parts that must stay smooth, such as medical products and cooking utensils.",
+         "Steel and titanium parts. TRUMPF names medical products and cooking utensils.",
          "Not for aluminium. TRUMPF says the colours hold up to about 200 °C."),
         ("Removal", "Takes off paint, ink or anodising", RED,
          "Painted or anodised parts, for a high-contrast mark where the base layer shows through.",
          "It needs a coated part. On bare metal there is no layer to remove."),
     ]),
-    callout="Say whether you need a groove you can feel, or a mark you can see on a smooth surface. That decides the method.",
+    callout="When you ask for a quote, tell us whether you need a groove you can feel, or a mark on a smooth surface.",
     src="Sources: TWI, The different mechanisms by which a laser can mark a surface; TRUMPF, What is laser engraving? and Annealing.")
 
 # ---------- Infographic B (mid): vector vs raster engraving ----------
@@ -120,8 +120,8 @@ fig = f'''<svg viewBox="0 0 380 300" width="100%" xmlns="http://www.w3.org/2000/
 <text x="{CX2}" y="30" font-size="11" font-weight="800" fill="#2B2E33" text-anchor="middle">RASTER</text>
 {vec}
 {ras}
-<text x="{CX1}" y="222" font-size="9.5" font-weight="700" fill="#6B7078" text-anchor="middle">FILE: PATHS</text>
-<text x="{CX2}" y="222" font-size="9.5" font-weight="700" fill="#6B7078" text-anchor="middle">FILE: PIXELS</text>
+<text x="{CX1}" y="222" font-size="9.5" font-weight="700" fill="#6B7078" text-anchor="middle">VECTOR GRAPHIC: PATHS</text>
+<text x="{CX2}" y="222" font-size="9.5" font-weight="700" fill="#6B7078" text-anchor="middle">RASTER GRAPHIC: PIXELS</text>
 {pathicon}
 {pix}
 {num_marker(CX1 + 46, 66, 1)}
@@ -130,15 +130,15 @@ fig = f'''<svg viewBox="0 0 380 300" width="100%" xmlns="http://www.w3.org/2000/
 {num_marker(CX2 + 50, 252, 4)}
 </svg>'''
 items = [
-    ("Vector engraving", "the beam follows each line, like laser cutting at low power; suits thin lines"),
-    ("Raster engraving", "the beam works back and forth, line by line, point by point; suits filled letters and images"),
-    ("Vector file", "made of paths, such as a DXF drawn in CAD"),
-    ("Raster file", "made of pixels, such as a photo or a scanned logo"),
+    ("Vector engraving", "the beam traces each line or curve, like laser cutting at low power; best for thin lines"),
+    ("Raster engraving", "the beam works line by line, point by point, like an inkjet printer; for filled letters and images"),
+    ("Vector graphic", "made of paths or lines, such as a DXF drawn in CAD"),
+    ("Raster graphic", "made of pixels, such as a photo or a scan"),
 ]
-info_files = card("Engraving files", "Vector or raster: which file to send",
-    "The laser handles lines and filled areas differently, so the file you send changes how the job runs.",
+info_files = card("Engraving files", "Vector and raster engraving, explained",
+    "Two ways a laser engraves, and the two kinds of graphic, as Trotec describes them.",
     f"<div class='split'><div class='fig'>{fig}</div>{numbered(items)}</div>",
-    callout="Send a vector file when you can. A pixel image of a logo may need redrawing before it can be engraved as clean lines.",
+    callout="Vector engraving traces paths, so a logo that only exists as pixels needs redrawing as lines before it can be vector engraved.",
     src="Source: Trotec, Raster engraving vs. vector engraving. Simplified diagram, not to scale.")
 
 out = save_and_render({
