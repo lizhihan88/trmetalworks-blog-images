@@ -75,7 +75,7 @@ items = [
     ("Fire rating label", "Near the hinges or on the frame. SCDF: it shows the rating, such as 30 or 60 minutes."),
     ("Door closer", "HDB: a self-closing safety device that must not be removed."),
     ("Digital lock", "SCDF: on a fire door, it must be certified for fire resistance since 1 March 2024."),
-    ("Mechanical fail-safe", "SCDF: lets you unlock the door if the battery dies."),
+    ("Mechanical fail-safe", "SCDF: lets you open the lock if the battery dies."),
     ("Gate", "HDB: a replacement gate must keep the original width, number of panels and swing."),
 ]
 nl = "<ol class='nl'>" + "".join(f"<li><div class='num'>{i+1}</div><div><b>{a}</b><span>{b}</span></div></li>" for i, (a, b) in enumerate(items)) + "</ol>"
