@@ -153,7 +153,7 @@ for i, (a, b, c) in enumerate(rows):
 g += "</div>"
 info_compare = card("Spiral or straight", "Spiral vs straight metal staircase",
     "How BCA's staircase rules play out on each type, with a worked example for a 3,000 mm floor-to-floor height.", g,
-    callout="The example is arithmetic, not a design. The real figures come from your own floor height and drawing.",
+    callout="The example only shows the arithmetic. Use your own floor height and drawing for the real figures.",
     src="Sources: BCA, Understanding the Approved Document v3.0, Clause E. Example figures are a TR Metalworks worked example.")
 
 out = save_and_render({
