@@ -33,7 +33,7 @@ causes = [
     ("Outdoor unit blocked", "Clear anything covering or crowding it.", True),
     ("Room too big for the unit", "Ask a technician if the capacity suits the room.", False),
     ("Servicing overdue", "Panasonic suggests quarterly servicing for daily use.", False),
-    ("Refrigerant leak", "Warm air or ice on the pipes. Fix the leak first.", False),
+    ("Refrigerant leak", "A fault or a loose pipe joint can leak gas. Fix the leak first.", False),
     ("Installation problem", "Pipe longer than the maximum allowed cuts cooling.", False),
 ]
 def tag(you):
@@ -45,8 +45,8 @@ grid = "<div class='checks' style='grid-template-columns:1fr 1fr 1fr'>" + "".joi
     for i, (a, b, y) in enumerate(causes)) + "</div>"
 i1 = card("Aircon not cold", "9 causes to rule out, in this order",
           "Start with the five you can check yourself. None of them needs tools.", grid,
-          callout="Carrier says refrigerant runs in a sealed system and isn't normally used up. Ask why the gas is low before you pay for a top-up.",
-          src="Sources: Samsung Singapore support; Panasonic Singapore; Carrier. Happy Homes guide.")
+          callout="LG Singapore says you don't need to refill the refrigerant as long as there is no leak. Ask why the gas is low before you pay for a top-up.",
+          src="Sources: Samsung Singapore support; Panasonic Singapore; LG Singapore. Happy Homes guide.")
 
 # Infographic 2: split aircon diagram with numbered check points
 def mk(x, y, n):
@@ -72,31 +72,30 @@ d = f'''<svg viewBox="0 0 400 330" width="100%" xmlns="http://www.w3.org/2000/sv
 <line x1="290" y1="292" x2="396" y2="292" stroke="{NAVY}" stroke-width="4" stroke-linecap="round"/>
 {mk(118, 222, 1)}
 {mk(100, 40, 2)}
-{mk(190, 148, 3)}
+{mk(160, 160, 3)}
 {mk(212, 236, 4)}
 {mk(372, 184, 5)}
 <line x1="104" y1="222" x2="96" y2="214" stroke="{NAVY}" stroke-width="3"/>
 <line x1="100" y1="54" x2="100" y2="62" stroke="{NAVY}" stroke-width="3"/>
-<line x1="190" y1="134" x2="190" y2="120" stroke="{NAVY}" stroke-width="3"/>
 <line x1="226" y1="236" x2="234" y2="236" stroke="{NAVY}" stroke-width="3"/>
 <line x1="372" y1="198" x2="372" y2="202" stroke="{NAVY}" stroke-width="3"/>
 </svg>'''
 items = [
     ("Remote", "Cool mode, and a set temperature below the room's. Samsung."),
     ("Air filter", "A dusty filter affects cooling. Clean it every two weeks. Panasonic."),
-    ("Indoor coil", "Ice here can be a sign of low refrigerant, or of blocked airflow. Carrier."),
-    ("Refrigerant pipes", "A leak lets gas escape. A pipe longer than allowed cuts cooling. Carrier, Samsung."),
+    ("Doors and windows", "Open doors or windows affect cooling. Close them. Samsung."),
+    ("Refrigerant pipes", "A fault or a loose pipe joint can leak gas. A pipe longer than allowed cuts cooling. LG, Samsung."),
     ("Outdoor unit", "Keep it uncovered and clear of obstacles. Samsung."),
 ]
 nl = "<ol class='nl'>" + "".join(f"<li><div class='num'>{i+1}</div><div><b>{a}</b><span>{b}</span></div></li>" for i, (a, b) in enumerate(items)) + "</ol>"
 i2 = card("Before a gas top-up", "Where a split aircon stops cooling",
-          "Check points 1, 2 and 5 yourself. Points 3 and 4 are for a technician.",
+          "Check points 1, 2, 3 and 5 yourself. Point 4 is for a technician.",
           f"<div class='split'><div class='fig'>{d}</div>{nl}</div>",
-          callout="Carrier says refrigerant should not be added just because cooling has dropped. Ask for a leak check before anyone tops up the gas.",
-          src="Sources: Samsung Singapore support; Panasonic Singapore; Carrier. Simplified diagram, not to scale.")
+          callout="LG Singapore says a fault or a loose pipe joint can make the refrigerant leak. Ask for a leak check before anyone tops up the gas.",
+          src="Sources: Samsung Singapore support; Panasonic Singapore; LG Singapore. Simplified diagram, not to scale.")
 
 save_and_render({
     "cover-aircon-not-cold": cover(c),
-    "aircon-not-cold-9-causes-checklist": i1,
-    "aircon-gas-top-up-where-cooling-fails-diagram": i2,
+    "aircon-not-cold-9-causes-checklist-sg": i1,
+    "aircon-gas-top-up-check-points-diagram": i2,
 }, OUT)
