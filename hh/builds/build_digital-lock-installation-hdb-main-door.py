@@ -72,7 +72,7 @@ d = f'''<svg viewBox="0 0 400 340" width="100%" xmlns="http://www.w3.org/2000/sv
 <line x1="319" y1="88" x2="319" y2="104" stroke="{NAVY}" stroke-width="3"/>
 </svg>'''
 items = [
-    ("Fire rating label", "Near the hinges or on the frame. SCDF: it shows the rating, such as 30 or 60 minutes."),
+    ("Fire rating label", "Near the hinges, on the door or its frame. SCDF: it shows the rating, such as 30 or 60 minutes."),
     ("Door closer", "HDB: a self-closing safety device that must not be removed."),
     ("Digital lock", "SCDF: on a fire door, it must be certified for fire resistance since 1 March 2024."),
     ("Mechanical fail-safe", "SCDF: lets you open the lock if the battery dies."),
@@ -87,18 +87,18 @@ i1 = card("HDB digital locks", "Where to check before you fit a digital lock",
 
 # Infographic 2: six checks on the lock's Certificate of Conformity
 checks = [
-    ("Your door's fire rating", "Read the serial label near the hinges or on the frame."),
+    ("Your door's fire rating", "Read the serial label near the hinges, on the door or its frame."),
     ("The CoC before you pay", "Ask the supplier for the lock's Certificate of Conformity."),
     ("Same brand and model", "They must match the CoC exactly."),
     ("Rating equal or higher", "The lock's fire rating must be at least the door's."),
     ("SS 332 or EN 1634-1", "The test standard named on the CoC."),
-    ("Mechanical fail-safe", "So the lock can be opened if the battery dies."),
+    ("Mechanical fail-safe", "So you can still open the lock to leave the house if the battery dies."),
 ]
 i2 = card("HDB digital locks", "6 checks on a digital lock for a fire-rated door",
           "Since 1 March 2024, SCDF says a digital lock on a fire door must be certified for fire resistance.",
           checklist(checks),
-          callout="An uncertified lock fitted before 1 March 2024 does not have to be replaced. SCDF encourages homeowners to switch to a certified one.",
-          src="Source: SCDF, Digital locksets on fire-rated doors.")
+          callout="If your fire door has an uncertified lock fitted before 1 March 2024, SCDF encourages you to replace it with a certified one.",
+          src="Source: SCDF, Digital locksets on fire-rated doors, checked 25 December 2026.")
 
 save_and_render({
     "cover-digital-lock-installation-hdb": cover(c),
